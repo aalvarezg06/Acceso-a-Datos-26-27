@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasos Maven con Hibernate - Acceso a Datos</title>
+    <!-- Carga de Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-slate-100 font-sans antialiased flex items-center justify-center p-4 sm:p-8 selection:bg-indigo-500 selection:text-white">
+
+    <!-- Contenedor Principal Centrado -->
+    <main class="relative w-full max-w-5xl">
+        <!-- Elementos decorativos de fondo (brillos difuminados) -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-indigo-600/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Tarjeta principal con efecto cristal (glassmorphism) -->
+        <div class="relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-10 md:p-12 shadow-2xl">
+
+            <!-- Encabezado -->
+            <header class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                <div class="inline-flex items-center justify-center px-4 py-1.5 mb-6 rounded-full bg-indigo-500/15 border border-indigo-400/25 text-indigo-300 text-sm font-medium tracking-wide">
+                    ✨ Maven e Hibernate
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-5 leading-tight">
+                    Pasos para crear un proyecto <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Maven con Hibernate</span>
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                    Guía interactiva paso a paso para configurar un proyecto Java con Maven, dependencias JDBC/Hibernate, unidad de persistencia y generación de entidades (POJOs).
+                </p>
+            </header>
+
+            <!-- Cuadrícula de las seis tarjetas interactivas -->
+            <section aria-label="Pasos para crear un proyecto Maven con Hibernate" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+
+                <!-- 1.- Proyecto y pom.xml (indigo) -->
+                <button type="button" id="card-paso1" onclick="seleccionarSeccion('paso1')" class="text-left group relative flex flex-col items-start p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-indigo-400/50 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-indigo-500/10 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-indigo-500/30 transition-all duration-300">
+                        <!-- Icono SVG carpeta/código -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-indigo-300 transition-colors">1.- Proyecto y pom.xml</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">Crea el proyecto Maven en Java y añade la sección <code class="text-indigo-200 bg-indigo-500/10 px-1.5 py-0.5 rounded">&lt;dependencies&gt;</code> dentro del archivo pom.xml.</p>
+                    <span class="mt-auto inline-flex items-center text-sm font-medium text-indigo-300 group-hover:text-indigo-200">
+                        Ver detalle
+                        <svg class="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </button>
+
+                <!-- 2.- Dependencias Maven (purple) -->
+                <button type="button" id="card-paso2" onclick="seleccionarSeccion('paso2')" class="text-left group relative flex flex-col items-start p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-purple-400/50 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-purple-500/10 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-purple-500/30 transition-all duration-300">
+                        <!-- Icono SVG cubo/paquete -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-purple-300 transition-colors">2.- Dependencias Maven</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">Búsqueda en mvnrepository.com del conector MySQL y las librerías de Hibernate y JPA.</p>
+                    <span class="mt-auto inline-flex items-center text-sm font-medium text-purple-300 group-hover:text-purple-200">
+                        Ver detalle
+                        <svg class="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </button>
+
+                <!-- 3.- Build y Persistence Unit (emerald) -->
+                <button type="button" id="card-paso3" onclick="seleccionarSeccion('paso3')" class="text-left group relative flex flex-col items-start p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-emerald-400/50 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-emerald-500/10 focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-emerald-500/30 transition-all duration-300">
+                        <!-- Icono SVG capas/engranaje -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2 17l10 5 10-5"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-emerald-300 transition-colors">3.- Build y Persistence Unit</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">Descarga de dependencias y creación de la unidad de persistencia en NetBeans.</p>
+                    <span class="mt-auto inline-flex items-center text-sm font-medium text-emerald-300 group-hover:text-emerald-200">
+                        Ver detalle
+                        <svg class="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </button>
+
+                <!-- 4.- Archivo persistence.xml (rose) -->
+                <button type="button" id="card-paso4" onclick="seleccionarSeccion('paso4')" class="text-left group relative flex flex-col items-start p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-rose-400/50 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-rose-500/10 focus:outline-none focus:ring-2 focus:ring-rose-400">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-rose-500/30 transition-all duration-300">
+                        <!-- Icono SVG documento/código -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-rose-300 transition-colors">4.- Archivo persistence.xml</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">Configuración del proveedor de Hibernate y verificación de credenciales en Source.</p>
+                    <span class="mt-auto inline-flex items-center text-sm font-medium text-rose-300 group-hover:text-rose-200">
+                        Ver detalle
+                        <svg class="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </button>
+
+                <!-- 5.- Creación de POJOs (amber) -->
+                <button type="button" id="card-paso5" onclick="seleccionarSeccion('paso5')" class="text-left group relative flex flex-col items-start p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/50 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-amber-500/10 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-amber-500/30 transition-all duration-300">
+                        <!-- Icono SVG tabla/base de datos -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5v6c0 1.657 3.582 3 8 3s8-1.343 8-3V5"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 11v6c0 1.657 3.582 3 8 3s8-1.343 8-3v-6"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-amber-300 transition-colors">5.- Creación de POJOs</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">Generación automática de Entity Classes desde las tablas de la base de datos.</p>
+                    <span class="mt-auto inline-flex items-center text-sm font-medium text-amber-300 group-hover:text-amber-200">
+                        Ver detalle
+                        <svg class="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </button>
+
+                <!-- 6.- Consulta y Ejecución (cyan) -->
+                <button type="button" id="card-paso6" onclick="seleccionarSeccion('paso6')" class="text-left group relative flex flex-col items-start p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/50 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-cyan-500/10 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-cyan-500/30 transition-all duration-300">
+                        <!-- Icono SVG play/terminal -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-cyan-300 transition-colors">6.- Consulta y Ejecución</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">Creación de una consulta dentro de la transacción en el método main y prueba final.</p>
+                    <span class="mt-auto inline-flex items-center text-sm font-medium text-cyan-300 group-hover:text-cyan-200">
+                        Ver detalle
+                        <svg class="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </button>
+
+            </section>
+
+            <!-- Panel de detalle con glassmorphism y animación suave -->
+            <section id="panel-detalle" aria-live="polite" class="mt-8 rounded-2xl bg-slate-950/60 backdrop-blur-xl border border-white/10 p-6 sm:p-8 shadow-xl transition-all duration-300">
+                <!-- Pestañas rápidas para cambiar de sección + botón Copiar -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-white/10">
+                    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Navegación de pasos">
+                        <button type="button" role="tab" id="tab-paso1" onclick="seleccionarSeccion('paso1')" class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200">1.- Proyecto y pom.xml</button>
+                        <button type="button" role="tab" id="tab-paso2" onclick="seleccionarSeccion('paso2')" class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200">2.- Dependencias</button>
+                        <button type="button" role="tab" id="tab-paso3" onclick="seleccionarSeccion('paso3')" class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200">3.- Build y Unit</button>
+                        <button type="button" role="tab" id="tab-paso4" onclick="seleccionarSeccion('paso4')" class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200">4.- persistence.xml</button>
+                        <button type="button" role="tab" id="tab-paso5" onclick="seleccionarSeccion('paso5')" class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200">5.- POJOs</button>
+                        <button type="button" role="tab" id="tab-paso6" onclick="seleccionarSeccion('paso6')" class="px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200">6.- Ejecución</button>
+                    </div>
+                    <button type="button" id="btn-copiar" onclick="copiarContenidoActual()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-sm font-medium text-white transition-all duration-200 active:scale-95 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                        </svg>
+                        <span id="texto-btn-copiar">Copiar</span>
+                    </button>
+                </div>
+
+                <!-- Contenido dinámico de cada paso -->
+                <div id="contenido-dinamico" class="transition-all duration-300 opacity-100 translate-y-0">
+
+                    <!-- Paso 1: Proyecto y pom.xml -->
+                    <div id="vista-paso1" class="hidden">
+                        <h3 class="text-xl font-semibold text-indigo-300 mb-3">1.- Proyecto y pom.xml</h3>
+                        <ul class="space-y-3 text-slate-300 text-sm sm:text-base mb-5 list-disc list-inside leading-relaxed">
+                            <li><strong>Ruta:</strong> Files &rarr; New Project &rarr; Java with Maven &rarr; Java Application &rarr; Asignar nombre al proyecto y <em>Finish</em>.</li>
+                            <li>En <strong>Project Files</strong> dentro del proyecto, abrir el archivo <code class="text-indigo-200 bg-indigo-500/15 px-1.5 py-0.5 rounded">pom.xml</code>.</li>
+                            <li>Entre <code class="text-indigo-200 bg-indigo-500/15 px-1.5 py-0.5 rounded">&lt;packaging&gt;</code> y <code class="text-indigo-200 bg-indigo-500/15 px-1.5 py-0.5 rounded">&lt;properties&gt;</code> introducir la directiva:</li>
+                        </ul>
+                        <div class="rounded-xl bg-slate-900/90 border border-indigo-400/30 overflow-hidden">
+                            <pre class="p-4 sm:p-5 overflow-x-auto text-sm leading-relaxed text-indigo-100 font-mono"><code id="codigo-paso1">&lt;dependencies&gt;
+&lt;/dependencies&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Paso 2: Dependencias Maven -->
+                    <div id="vista-paso2" class="hidden">
+                        <h3 class="text-xl font-semibold text-purple-300 mb-3">2.- Dependencias Maven</h3>
+                        <p class="text-slate-300 text-sm sm:text-base mb-4 leading-relaxed">
+                            Accede a Maven Repository para buscar y copiar el código XML de las dependencias necesarias en tu archivo <code class="text-purple-200 bg-purple-500/15 px-1.5 py-0.5 rounded">pom.xml</code>:
+                        </p>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 mb-5 rounded-xl bg-purple-500/10 border border-purple-400/30">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 shrink-0 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                                    </svg>
+                                </div>
+                                <a href="https://mvnrepository.com/" target="_blank" rel="noopener noreferrer" class="text-purple-200 hover:text-white underline underline-offset-4 break-all text-sm sm:text-base font-medium transition-colors">
+                                    https://mvnrepository.com/
+                                </a>
+                            </div>
+                            <a href="https://mvnrepository.com/" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white text-sm font-medium transition-colors shadow-lg shadow-purple-500/20">
+                                Abrir enlace
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5h4M5 5v14h14v-4"></path>
+                                </svg>
+                            </a>
+                        </div>
+                        <ul class="space-y-2 text-slate-300 text-sm sm:text-base mb-5 list-disc list-inside leading-relaxed">
+                            <li><strong>MySQL Connector/J</strong> (<code class="text-purple-200 bg-purple-500/15 px-1.5 py-0.5 rounded">mysql-connector-java</code>): <span class="text-purple-200 font-medium">8.0.28</span></li>
+                            <li><strong>Hibernate Core:</strong> <span class="text-purple-200 font-medium">5.6.14.Final</span></li>
+                            <li><strong>Hibernate EntityManager:</strong> <span class="text-purple-200 font-medium">5.6.14.Final</span></li>
+                            <li><strong>Hibernate JPA</strong> (Java Persistence API 2.1): <span class="text-purple-200 font-medium">1.0.2.Final</span></li>
+                        </ul>
+                        <div class="rounded-xl bg-slate-900/90 border border-white/10 overflow-hidden">
+                            <pre class="p-4 sm:p-5 overflow-x-auto text-sm leading-relaxed text-slate-100 font-mono"><code id="codigo-paso2">&lt;dependencies&gt;
+    &lt;!-- MySQL Connector/J --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;mysql&lt;/groupId&gt;
+        &lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;
+        &lt;version&gt;8.0.28&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!-- Hibernate Core --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.hibernate&lt;/groupId&gt;
+        &lt;artifactId&gt;hibernate-core&lt;/artifactId&gt;
+        &lt;version&gt;5.6.14.Final&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!-- Hibernate EntityManager --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.hibernate&lt;/groupId&gt;
+        &lt;artifactId&gt;hibernate-entitymanager&lt;/artifactId&gt;
+        &lt;version&gt;5.6.14.Final&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!-- Hibernate JPA 2.1 API --&gt;
+    &lt;dependency&gt;
+        &lt;groupId&gt;org.hibernate.javax.persistence&lt;/groupId&gt;
+        &lt;artifactId&gt;hibernate-jpa-2.1-api&lt;/artifactId&gt;
+        &lt;version&gt;1.0.2.Final&lt;/version&gt;
+    &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Paso 3: Build y Persistence Unit -->
+                    <div id="vista-paso3" class="hidden">
+                        <h3 class="text-xl font-semibold text-emerald-300 mb-3">3.- Build y Persistence Unit</h3>
+                        <p class="text-slate-300 text-sm sm:text-base mb-4 leading-relaxed">
+                            Descarga las dependencias declaradas en el <code class="text-emerald-200 bg-emerald-500/15 px-1.5 py-0.5 rounded">pom.xml</code> y crea la unidad de persistencia en NetBeans:
+                        </p>
+                        <div class="rounded-xl bg-slate-900/90 border border-emerald-400/25 p-5">
+                            <ul id="codigo-paso3" class="space-y-3 text-slate-200 text-sm sm:text-base list-disc list-inside leading-relaxed">
+                                <li>Proyecto &rarr; click derecho &rarr; <strong>Build with Dependencies</strong>.</li>
+                                <li>Proyecto &rarr; click derecho &rarr; <strong>New &rarr; Persistence Unit</strong>.</li>
+                                <li>En <strong>Library</strong>: EclipseLink lo dejamos temporalmente (luego se quitará).</li>
+                                <li>En <strong>Database Connection</strong>: activamos nuestro conector de base de datos.</li>
+                                <li><strong>Table Generation Strategy</strong> &rarr; <code class="text-emerald-200 bg-emerald-500/15 px-1.5 py-0.5 rounded">None</code>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Paso 4: Archivo persistence.xml -->
+                    <div id="vista-paso4" class="hidden">
+                        <h3 class="text-xl font-semibold text-rose-300 mb-3">4.- Archivo persistence.xml</h3>
+                        <ul class="space-y-3 text-slate-300 text-sm sm:text-base mb-5 list-disc list-inside leading-relaxed">
+                            <li>Abrir <code class="text-rose-200 bg-rose-500/15 px-1.5 py-0.5 rounded">Persistence.xml</code> &rarr; pestaña <strong>Source</strong>.</li>
+                            <li>Introducir / verificar el <code class="text-rose-200 bg-rose-500/15 px-1.5 py-0.5 rounded">provider</code> de Hibernate.</li>
+                            <li>Comprobar la <strong>URL</strong> de conexión, el usuario (<strong>user</strong>) y la contraseña (<strong>password</strong>).</li>
+                        </ul>
+                        <div class="rounded-xl bg-slate-900/90 border border-rose-400/30 overflow-hidden">
+                            <pre class="p-4 sm:p-5 overflow-x-auto text-sm leading-relaxed text-rose-100 font-mono"><code id="codigo-paso4">&lt;provider&gt;org.hibernate.jpa.HibernatePersistenceProvider&lt;/provider&gt;</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Paso 5: Creación de POJOs -->
+                    <div id="vista-paso5" class="hidden">
+                        <h3 class="text-xl font-semibold text-amber-300 mb-3">5.- Creación de POJOs</h3>
+                        <ul class="space-y-3 text-slate-300 text-sm sm:text-base mb-5 list-disc list-inside leading-relaxed">
+                            <li>Proyecto &rarr; <strong>New &rarr; Others &rarr; Persistence &rarr; Entity Classes from Databases</strong>.</li>
+                            <li>Pulsar <strong>Add All</strong> para añadir todas las tablas.</li>
+                            <li><strong>Collection Type</strong> &rarr; <code class="text-amber-200 bg-amber-500/15 px-1.5 py-0.5 rounded">java.util.List</code>.</li>
+                            <li>Marcar la casilla <strong>Fully Qualified Database Table Name</strong>.</li>
+                        </ul>
+                        <div class="p-4 sm:p-5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-100 text-sm sm:text-base leading-relaxed">
+                            <strong>Nota importante:</strong> Ejecutar el programa principal; si aparece algún error o warning, abrir <code class="text-amber-200 bg-amber-500/20 px-1.5 py-0.5 rounded">pom.xml</code> y borrar las dependencias de EclipseLink.
+                        </div>
+                    </div>
+
+                    <!-- Paso 6: Consulta y Ejecución -->
+                    <div id="vista-paso6" class="hidden">
+                        <h3 class="text-xl font-semibold text-cyan-300 mb-3">6.- Consulta y Ejecución</h3>
+                        <div class="rounded-xl bg-slate-900/90 border border-cyan-400/25 p-5">
+                            <ul class="space-y-3 text-slate-200 text-sm sm:text-base list-disc list-inside leading-relaxed">
+                                <li>Crear una consulta dentro de la transacción en el método <code class="text-cyan-200 bg-cyan-500/15 px-1.5 py-0.5 rounded">main</code>.</li>
+                                <li>Ejecutar el programa principal.</li>
+                                <li>Si todo está bien configurado, deben aparecer en consola los datos de la tabla en cuestión.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Pie de página discreto -->
+            <footer class="mt-10 pt-6 border-t border-white/10 text-center text-sm text-slate-400">
+                <p>&copy; 2026 Acceso a Datos - 2º Trimestre AD. Todos los derechos reservados.</p>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Notificación flotante sutil al copiar -->
+    <div id="notificacion" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-2xl bg-slate-800/95 backdrop-blur-md border border-white/15 text-white text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4 z-50">
+        <span id="mensaje-notificacion" class="text-emerald-300 font-medium"></span>
+    </div>
+
+    <!-- Script de interactividad -->
+    <script>
+        let seccionActual = 'paso1';
+        let temporizadorNotificacion;
+
+        // Estilos activos por paso para tarjetas y pestañas
+        const estilosActivos = {
+            paso1: {
+                card: ['ring-2', 'ring-indigo-400/70', 'bg-white/10', 'border-indigo-400/50'],
+                tab: ['bg-indigo-500/25', 'text-indigo-200', 'border', 'border-indigo-400/40'],
+                textoBoton: 'Copiar directiva'
+            },
+            paso2: {
+                card: ['ring-2', 'ring-purple-400/70', 'bg-white/10', 'border-purple-400/50'],
+                tab: ['bg-purple-500/25', 'text-purple-200', 'border', 'border-purple-400/40'],
+                textoBoton: 'Copiar XML'
+            },
+            paso3: {
+                card: ['ring-2', 'ring-emerald-400/70', 'bg-white/10', 'border-emerald-400/50'],
+                tab: ['bg-emerald-500/25', 'text-emerald-200', 'border', 'border-emerald-400/40'],
+                textoBoton: 'Copiar pasos'
+            },
+            paso4: {
+                card: ['ring-2', 'ring-rose-400/70', 'bg-white/10', 'border-rose-400/50'],
+                tab: ['bg-rose-500/25', 'text-rose-200', 'border', 'border-rose-400/40'],
+                textoBoton: 'Copiar provider'
+            },
+            paso5: {
+                card: ['ring-2', 'ring-amber-400/70', 'bg-white/10', 'border-amber-400/50'],
+                tab: ['bg-amber-500/25', 'text-amber-200', 'border', 'border-amber-400/40'],
+                textoBoton: 'Copiar tipo'
+            },
+            paso6: {
+                card: ['ring-2', 'ring-cyan-400/70', 'bg-white/10', 'border-cyan-400/50'],
+                tab: ['bg-cyan-500/25', 'text-cyan-200', 'border', 'border-cyan-400/40'],
+                textoBoton: 'Copiar verificación'
+            }
+        };
+
+        /**
+         * Cambia el paso visible en el panel de detalle con animación suave.
+         * @param {string} seccion - Identificador del paso ('paso1' .. 'paso6').
+         */
+        function seleccionarSeccion(seccion) {
+            seccionActual = seccion;
+            const secciones = ['paso1', 'paso2', 'paso3', 'paso4', 'paso5', 'paso6'];
+            const contenedor = document.getElementById('contenido-dinamico');
+
+            // Breve transición de salida
+            contenedor.classList.remove('opacity-100', 'translate-y-0');
+            contenedor.classList.add('opacity-0', 'translate-y-2');
+
+            setTimeout(() => {
+                secciones.forEach(item => {
+                    const vista = document.getElementById(`vista-${item}`);
+                    const card = document.getElementById(`card-${item}`);
+                    const tab = document.getElementById(`tab-${item}`);
+
+                    if (item === seccion) {
+                        vista.classList.remove('hidden');
+                        card.classList.add(...estilosActivos[item].card);
+                        tab.className = 'px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ' + estilosActivos[item].tab.join(' ');
+                        tab.setAttribute('aria-selected', 'true');
+                    } else {
+                        vista.classList.add('hidden');
+                        card.classList.remove(...estilosActivos[item].card);
+                        tab.className = 'px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 text-slate-300 bg-white/5 hover:bg-white/10 border border-transparent';
+                        tab.setAttribute('aria-selected', 'false');
+                    }
+                });
+
+                document.getElementById('texto-btn-copiar').textContent = estilosActivos[seccion].textoBoton;
+
+                // Transición de entrada
+                contenedor.classList.remove('opacity-0', 'translate-y-2');
+                contenedor.classList.add('opacity-100', 'translate-y-0');
+            }, 150);
+        }
+
+        /**
+         * Copia al portapapeles el texto correspondiente al paso actual usando execCommand.
+         */
+        function copiarContenidoActual() {
+            let textoACopiar = '';
+            let mensajeExito = '';
+
+            if (seccionActual === 'paso1') {
+                textoACopiar = '<dependencies>\n</dependencies>';
+                mensajeExito = 'Directiva <dependencies> copiada.';
+            } else if (seccionActual === 'paso2') {
+                textoACopiar = document.getElementById('codigo-paso2').textContent;
+                mensajeExito = 'Bloque XML de dependencias copiado.';
+            } else if (seccionActual === 'paso3') {
+                textoACopiar = [
+                    '1. Proyecto -> click derecho -> Build with Dependencies.',
+                    '2. Proyecto -> click derecho -> New -> Persistence Unit.',
+                    '3. Library: EclipseLink lo dejamos temporalmente (luego se quitará).',
+                    '4. Database Connection: activamos nuestro conector de base de datos.',
+                    '5. Table Generation Strategy -> None.'
+                ].join('\n');
+                mensajeExito = 'Resumen del paso 3 copiado.';
+            } else if (seccionActual === 'paso4') {
+                textoACopiar = '<provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>';
+                mensajeExito = 'Provider de Hibernate copiado.';
+            } else if (seccionActual === 'paso5') {
+                textoACopiar = 'java.util.List';
+                mensajeExito = '"java.util.List" copiado al portapapeles.';
+            } else if (seccionActual === 'paso6') {
+                textoACopiar = 'Crear una consulta dentro de la transacción en el método main, ejecutar el programa principal y verificar que en consola aparecen los datos de la tabla en cuestión.';
+                mensajeExito = 'Texto de verificación del paso 6 copiado.';
+            }
+
+            try {
+                const areaTexto = document.createElement('textarea');
+                areaTexto.value = textoACopiar;
+                areaTexto.setAttribute('readonly', '');
+                areaTexto.style.position = 'fixed';
+                areaTexto.style.left = '-9999px';
+                document.body.appendChild(areaTexto);
+                areaTexto.select();
+                document.execCommand('copy');
+                document.body.removeChild(areaTexto);
+                mostrarNotificacion(mensajeExito);
+            } catch (error) {
+                mostrarNotificacion('No se pudo copiar automáticamente.');
+            }
+        }
+
+        /**
+         * Muestra una notificación flotante sutil durante 2.5 segundos.
+         * @param {string} mensaje - Texto a mostrar en la notificación.
+         */
+        function mostrarNotificacion(mensaje) {
+            const notificacion = document.getElementById('notificacion');
+            const spanMensaje = document.getElementById('mensaje-notificacion');
+
+            spanMensaje.textContent = mensaje;
+            notificacion.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            notificacion.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(temporizadorNotificacion);
+            temporizadorNotificacion = setTimeout(() => {
+                notificacion.classList.remove('opacity-100', 'translate-y-0');
+                notificacion.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 2500);
+        }
+
+        // Inicializar en el paso 1 al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            seleccionarSeccion('paso1');
+        });
+    </script>
+</body>
+</html>
