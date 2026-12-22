@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido - Presentación</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-slate-100 font-sans antialiased flex items-center justify-center p-4 sm:p-8 selection:bg-indigo-500 selection:text-white">
+
+    <!-- Contenedor Principal Centrado -->
+    <main class="relative w-full max-w-4xl">
+        <!-- Elementos decorativos de fondo (brillos difuminados) -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-indigo-600/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Tarjeta principal con efecto cristal (glassmorphism) -->
+        <div class="relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl">
+            
+            <!-- Encabezado y Saludo de Bienvenida -->
+            <header class="text-center max-w-2xl mx-auto mb-12">
+                <div class="inline-flex items-center justify-center px-4 py-1.5 mb-6 rounded-full bg-indigo-500/15 border border-indigo-400/25 text-indigo-300 text-sm font-medium tracking-wide">
+                    ✨ Espacio Digital
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-5 leading-tight">
+                    ¡Hola! Bienvenido a mi <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">2º Trimestre AD</span>
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                    Explora una selección de mis proyectos, recursos y secciones favoritas. Haz clic en cualquiera de las tarjetas a continuación para comenzar.
+                </p>
+            </header>
+
+            <!-- Cuadrícula de los tres enlaces interactivos -->
+            <section aria-label="Enlaces destacados" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                
+                <!-- Base Datos SQL -->
+                <a href="#base-datos-sql" class="group relative flex flex-col items-start p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-indigo-400/50 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-indigo-500/10 focus:outline-none focus:ring-2 focus:ring-indigo-400" onclick="mostrarMensaje('Base Datos SQL'); return false;">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-indigo-500/30 transition-all duration-300">
+                        <!-- Icono SVG de Base de Datos Relacional -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5v6c0 1.657 3.582 3 8 3s8-1.343 8-3V5"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 11v6c0 1.657 3.582 3 8 3s8-1.343 8-3v-6"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-indigo-300 transition-colors">Base Datos SQL</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">Modelado relacional, consultas estructuradas, índices y gestión eficiente de datos con SQL.</p>
+                    <span class="mt-auto inline-flex items-center text-sm font-medium text-indigo-300 group-hover:text-indigo-200">
+                        Explorar tema
+                        <svg class="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Maven e Hibernate -->
+                <a href="#maven-hibernate" class="group relative flex flex-col items-start p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-purple-400/50 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-purple-500/10 focus:outline-none focus:ring-2 focus:ring-purple-400" onclick="mostrarMensaje('Maven e Hibernate'); return false;">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-purple-500/30 transition-all duration-300">
+                        <!-- Icono SVG de Capas / ORM y Dependencias -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2 17l10 5 10-5"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-purple-300 transition-colors">Maven e Hibernate</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">Gestión de dependencias y proyectos en Java junto con mapeo objeto-relacional (ORM).</p>
+                    <span class="mt-auto inline-flex items-center text-sm font-medium text-purple-300 group-hover:text-purple-200">
+                        Explorar tema
+                        <svg class="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Mongo DB -->
+                <a href="#mongo-db" class="group relative flex flex-col items-start p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-emerald-400/50 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-emerald-500/10 focus:outline-none focus:ring-2 focus:ring-emerald-400" onclick="mostrarMensaje('Mongo DB'); return false;">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-emerald-500/30 transition-all duration-300">
+                        <!-- Icono SVG estilo hoja/documento NoSQL -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-3.5-7-7.5-7-12 0-3.5 2.5-6.5 7-7 4.5.5 7 3.5 7 7 0 4.5-2.5 8.5-7 12z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-9"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-emerald-300 transition-colors">Mongo DB</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">Bases de datos NoSQL orientadas a documentos JSON flexibles, escalables y de alto rendimiento.</p>
+                    <span class="mt-auto inline-flex items-center text-sm font-medium text-emerald-300 group-hover:text-emerald-200">
+                        Explorar tema
+                        <svg class="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </a>
+
+            </section>
+
+            <!-- Pie de página discreto -->
+            <footer class="mt-10 pt-6 border-t border-white/10 text-center text-sm text-slate-400">
+                <p>&copy; 2026 Mi Página de Presentación. Todos los derechos reservados.</p>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Notificación flotante (reemplazo elegante de alert()) -->
+    <div id="notificacion" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-2xl bg-slate-800/95 backdrop-blur-md border border-white/15 text-white text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        Has hecho clic en <span id="nombre-enlace" class="text-indigo-300 font-semibold"></span>
+    </div>
+
+    <!-- Script para interactividad -->
+    <script>
+        let temporizador;
+
+        // Muestra una notificación sutil al pulsar cualquiera de los enlaces de ejemplo
+        function mostrarMensaje(nombre) {
+            const notificacion = document.getElementById('notificacion');
+            const spanNombre = document.getElementById('nombre-enlace');
+
+            spanNombre.textContent = nombre;
+            notificacion.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            notificacion.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(temporizador);
+            temporizador = setTimeout(() => {
+                notificacion.classList.remove('opacity-100', 'translate-y-0');
+                notificacion.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>

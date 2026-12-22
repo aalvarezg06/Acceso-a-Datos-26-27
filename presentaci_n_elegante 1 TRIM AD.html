@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido - Presentación</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter desde Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-slate-100 font-sans antialiased flex items-center justify-center p-4 sm:p-8 selection:bg-indigo-500 selection:text-white">
+
+    <!-- Contenedor Principal Centrado -->
+    <main class="relative w-full max-w-4xl">
+        <!-- Elementos decorativos de fondo (brillos difuminados) -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-indigo-600/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Tarjeta principal con efecto cristal (glassmorphism) -->
+        <div class="relative bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 sm:p-12 shadow-2xl">
+            
+            <!-- Encabezado y Saludo de Bienvenida -->
+            <header class="text-center max-w-2xl mx-auto mb-12">
+                <div class="inline-flex items-center justify-center px-4 py-1.5 mb-6 rounded-full bg-indigo-500/15 border border-indigo-400/25 text-indigo-300 text-sm font-medium tracking-wide">
+                    ✨ Espacio Digital
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-5 leading-tight">
+                    ¡Hola! Bienvenido a mi <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">1º Trimestre AD</span>
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                    Explora los módulos de Acceso a Datos del primer trimestre: gestión de ficheros, procesamiento XML, archivos binarios y acceso aleatorio. Haz clic en cualquiera de las tarjetas para comenzar.
+                </p>
+            </header>
+
+            <!-- Cuadrícula de los cuatro enlaces interactivos (1 col móvil, 2x2 en tablet/escritorio) -->
+            <section aria-label="Módulos de Acceso a Datos" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                
+                <!-- Ficheros -->
+                <a href="#ficheros" class="group relative flex flex-col items-start p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-indigo-400/50 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-indigo-500/10 focus:outline-none focus:ring-2 focus:ring-indigo-400" onclick="mostrarMensaje('Ficheros'); return false;">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-indigo-500/30 transition-all duration-300">
+                        <!-- Icono SVG de Carpeta / Ficheros -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-indigo-300 transition-colors">Ficheros</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">Manejo de ficheros de texto, rutas y flujos de lectura y escritura en Java (File, FileReader, BufferedReader).</p>
+                    <span class="mt-auto inline-flex items-center text-sm font-medium text-indigo-300 group-hover:text-indigo-200">
+                        Explorar módulo
+                        <svg class="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- XML -->
+                <a href="#xml" class="group relative flex flex-col items-start p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-purple-400/50 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-purple-500/10 focus:outline-none focus:ring-2 focus:ring-purple-400" onclick="mostrarMensaje('XML'); return false;">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-purple-500/30 transition-all duration-300">
+                        <!-- Icono SVG de Código / Etiquetas XML -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-purple-300 transition-colors">XML</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">Procesamiento, validación y lectura de documentos XML estructurados mediante DOM, SAX y JAXB.</p>
+                    <span class="mt-auto inline-flex items-center text-sm font-medium text-purple-300 group-hover:text-purple-200">
+                        Explorar módulo
+                        <svg class="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Binarios -->
+                <a href="#binarios" class="group relative flex flex-col items-start p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-emerald-400/50 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-emerald-500/10 focus:outline-none focus:ring-2 focus:ring-emerald-400" onclick="mostrarMensaje('Binarios'); return false;">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-emerald-500/30 transition-all duration-300">
+                        <!-- Icono SVG de Cubo / Datos Binarios -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-emerald-300 transition-colors">Binarios</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">Lectura y escritura de archivos binarios con flujos de bytes y serialización de objetos en Java.</p>
+                    <span class="mt-auto inline-flex items-center text-sm font-medium text-emerald-300 group-hover:text-emerald-200">
+                        Explorar módulo
+                        <svg class="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Acceso Aleatorio -->
+                <a href="#acceso-aleatorio" class="group relative flex flex-col items-start p-6 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-400/50 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl hover:shadow-amber-500/10 focus:outline-none focus:ring-2 focus:ring-amber-400" onclick="mostrarMensaje('Acceso Aleatorio'); return false;">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-amber-500/30 transition-all duration-300">
+                        <!-- Icono SVG de Rayo / Acceso Directo -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-semibold text-white mb-2 group-hover:text-amber-300 transition-colors">Acceso Aleatorio</h2>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-4">Posicionamiento directo y modificación de registros en ficheros con RandomAccessFile.</p>
+                    <span class="mt-auto inline-flex items-center text-sm font-medium text-amber-300 group-hover:text-amber-200">
+                        Explorar módulo
+                        <svg class="w-4 h-4 ml-1.5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </span>
+                </a>
+
+            </section>
+
+            <!-- Pie de página discreto -->
+            <footer class="mt-10 pt-6 border-t border-white/10 text-center text-sm text-slate-400">
+                <p>&copy; 2026 Mi Página de Presentación. Todos los derechos reservados.</p>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Notificación flotante (reemplazo elegante de alert()) -->
+    <div id="notificacion" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-2xl bg-slate-800/95 backdrop-blur-md border border-white/15 text-white text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        Has hecho clic en <span id="nombre-enlace" class="text-indigo-300 font-semibold"></span>
+    </div>
+
+    <!-- Script para interactividad -->
+    <script>
+        let temporizador;
+
+        // Muestra una notificación sutil al pulsar cualquiera de los enlaces de ejemplo
+        function mostrarMensaje(nombre) {
+            const notificacion = document.getElementById('notificacion');
+            const spanNombre = document.getElementById('nombre-enlace');
+
+            spanNombre.textContent = nombre;
+            notificacion.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            notificacion.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(temporizador);
+            temporizador = setTimeout(() => {
+                notificacion.classList.remove('opacity-100', 'translate-y-0');
+                notificacion.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
